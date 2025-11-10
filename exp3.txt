@@ -1,0 +1,77 @@
+﻿Experiment-3: Network Reconnaissance using Nmap
+Name: Krrish Limbachia
+Date: 10/11/2025
+Subject: Cybersecurity Principles and Practices (CSPP)
+3.1 Aim
+Network Reconnaissance using Nmap: Learn basic network scanning techniques to identify live hosts, open ports, and running services on target virtual machines.
+3.2 Course Outcome
+Apply network reconnaissance techniques using tools like Nmap to gather information about hosts, ports, and services in a target environment.
+3.3 Lab Objective
+To understand and demonstrate the use of Nmap for discovering live hosts, scanning open ports, and identifying running services on a network.
+3.4 Requirements
+* Operating System: Kali Linux
+* Tool: nmap
+* Target: A safe test environment (scanme.nmap.org)
+3.5 Theory
+Network reconnaissance is the initial phase in ethical hacking. It involves gathering information about systems on a network to identify potential vulnerabilities. Nmap (Network Mapper) is a powerful open-source tool used to discover hosts and services on a computer network.
+Basic Nmap Techniques:
+* Host Discovery (-sn): A "ping scan" to see if a host is online.
+* Port Scanning (-sS): A "TCP SYN" or "stealth scan" to find open, closed, or filtered ports.
+* Service Version Detection (-sV): Probes open ports to determine the exact software and version running (e.g., "Apache 2.4.7").
+* OS Detection (-O): Attempts to "fingerprint" the target's operating system (e.g., "Linux" or "Windows").
+3.6 Program Output
+(This section demonstrates the procedure of scanning a safe target, scanme.nmap.org, with Nmap.)
+Task 1: Host Discovery (Ping Scan)
+This command checks if the host is online.
+(root@kali)-[~]
+$ nmap -sn scanme.nmap.org
+
+Starting Nmap 7.94 ( [https://nmap.org](https://nmap.org) )
+Nmap scan report for scanme.nmap.org (45.33.32.156)
+Host is up (0.32s latency).
+Nmap done: 1 IP address (1 host up) scanned in 0.58 seconds
+
+Task 2: TCP SYN Scan (Port Scan)
+This command scans the top 1000 ports to see which are open.
+(root@kali)-[~]
+$ sudo nmap -sS scanme.nmap.org
+
+Starting Nmap 7.94
+Nmap scan report for scanme.nmap.org (45.33.32.156)
+Host is up (0.32s latency).
+Not shown: 996 filtered tcp ports (no-response)
+PORT      STATE  SERVICE
+22/tcp    open   ssh
+80/tcp    open   http
+9929/tcp  open   nping-echo
+31337/tcp open   tcpwrapped
+
+Task 3: Service Version Detection
+This command probes the open ports to find the software versions.
+(root@kali)-[~]
+$ nmap -sV scanme.nmap.org
+
+Starting Nmap 7.94
+Nmap scan report for scanme.nmap.org (45.33.32.156)
+Host is up (0.32s latency).
+Not shown: 996 filtered tcp ports (no-response)
+PORT      STATE  SERVICE      VERSION
+22/tcp    open   ssh          OpenSSH 6.6.1p1 Ubuntu 2ubuntu2.13
+80/tcp    open   http         Apache httpd 2.4.7 ((Ubuntu))
+9929/tcp  open   nping-echo   Nping echo
+31337/tcp open   tcpwrapped
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Task 4: OS Detection
+This command attempts to guess the host operating system.
+(root@kali)-[~]
+$ sudo nmap -O scanme.nmap.org
+
+Starting Nmap 7.94
+...
+Aggressive OS guesses: Linux 3.10 - 4.11 (95%), Linux 3.2 - 4.9 (95%), ...
+No exact OS matches for host (test conditions non-ideal).
+OS detection performed.
+
+3.7 Conclusion
+In this experiment, Nmap was used to perform network reconnaissance on a target. We successfully identified the host was online using a ping scan (-sn). A TCP SYN scan (-sS) revealed a list of open ports. Finally, service version detection (-sV) and OS detection (-O) provided detailed information about the software and operating system running on the target. This exercise demonstrated how Nmap is a fundamental tool for gathering information in an ethical hacking or network auditing process.

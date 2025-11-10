@@ -1,0 +1,90 @@
+﻿Experiment-8: Implementing File, Process, and Application Permissions
+Name: Krrish Limbachia
+Date: 10/11/2025
+Subject: Cybersecurity Principles and Practices (CSPP)
+8.1 Aim
+Implementing File, Process, and Application Permissions: Apply the principle of least privilege using standard operating system security controls.
+8.2 Course Outcome
+Apply least privilege principles to files, processes, and applications in order to minimize attack surface, enforce access control, and secure system operations.
+8.3 Lab Objective
+To configure, modify, and verify permissions for files, processes, and applications so that only authorized users and programs can access or execute them securely.
+8.4 Requirements
+* OS: Kali Linux
+* Tools: adduser, chmod, kill, ps, AppArmor (aa-genprof, aa-enforce)
+8.5 Theory
+The Principle of Least Privilege (PoLP) is a foundational security concept stating that users and applications should only be given the minimum permissions necessary to perform their required tasks, and no more. This minimizes the "attack surface" and prevents an attacker or a compromised process from gaining unauthorized access. This experiment demonstrates PoLP at three levels:
+1. File Permissions: Who can read/write/execute a file.
+2. Process Permissions: Who can interfere with a running process.
+3. Application Permissions: What a specific program is allowed to do, regardless of the user running it.
+8.6 Program Output
+Part A: File Permissions
+Goal: Prove user2 cannot read a file owned by user1.
+Step 1: Create users and a locked-down file.
+(root@kali)-[~]
+$ sudo adduser user1
+$ sudo adduser user2
+
+(root@kali)-[~]
+$ sudo -i -u user1
+(user1@kali)-[~]$ echo "TOP SECRET" > confidential.txt
+(user1@kali)-[~]$ chmod 600 confidential.txt  # (Owner: rw-, Group: ---, Other: ---)
+(user1@kali)-[~]$ exit
+
+Step 2: Test access as user2.
+(root@kali)-[~]
+$ sudo -i -u user2
+(user2@kali)-[~]$ cat /home/user1/confidential.txt
+cat: /home/user1/confidential.txt: Permission denied
+
+Result: PoLP for files is successful.
+Part B: Process Permissions
+Goal: Prove user2 cannot kill a process owned by user1.
+Step 1: Start a process as user1.
+Note the PID (e.g., 7126) that is printed.
+(root@kali)-[~]
+$ sudo -i -u user1 bash -c "ping google.com & echo $!"
+7126
+
+Step 2: Try to kill the process as user2.
+(root@kali)-[~]
+$ sudo -i -u user2
+(user2@kali)-[~]$ kill 7126
+bash: kill: (7126) - Operation not permitted
+
+Result: PoLP for processes is successful.
+Part C: Application Permissions (AppArmor)
+Goal: Prove AppArmor can stop an application from reading a file, even when the user running it has permission.
+Step 1: Create a test script.
+(root@kali)-[~]
+$ sudo tee /usr/local/bin/testapp.sh > /dev/null <<'EOF'
+#!/bin/bash
+echo "[testapp] trying to read confidential file..."
+cat /home/user1/confidential.txt
+EOF
+$ sudo chmod +x /usr/local/bin/testapp.sh
+
+Step 2: Run the script as user1 (This will succeed).
+(root@kali)-[~]
+$ sudo -i -u user1 /usr/local/bin/testapp.sh
+[testapp] trying to read confidential file...
+TOP SECRET
+
+Step 3: Create a "deny-all" AppArmor profile for the script.
+(root@kali)-[~]
+# Generate a profile
+$ sudo aa-genprof /usr/local/bin/testapp.sh
+# (In another terminal, run the script)
+# (In the first terminal, press 'S' to scan, then 'F' to finish)
+
+# Set the profile to "enforce" mode
+$ sudo aa-enforce /usr/local/bin/testapp.sh
+
+Step 4: Run the script as user1 again (This will fail).
+(root@kali)-[~]
+$ sudo -i -u user1 /usr/local/bin/testapp.sh
+[testapp] trying to read confidential file...
+/usr/local/bin/testapp.sh: line 3: /usr/bin/cat: Permission denied
+
+Result: PoLP for applications is successful. The AppArmor policy blocked the cat command, even though user1 had permission to read the file.
+8.7 Conclusion
+This experiment successfully applied the Principle of Least Privilege (PoLP) at all three levels. File permissions (chmod 600) restricted data access. Process controls prevented a user from killing another user's processes. Finally, AppArmor restricted an application's actions, even when run by a privileged user. This multi-layered approach is critical for minimizing attack surface and preventing privilege escalation.

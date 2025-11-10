@@ -1,0 +1,61 @@
+﻿Experiment-7: Vulnerability Scanning with OpenVAS
+Name: Krrish Limbachia
+Date: 10/11/2025
+Subject: Cybersecurity Principles and Practices (CSPP)
+7.1 Aim
+Vulnerability Scanning with OpenVAS: Use an automated scanner to identify potential vulnerabilities on target systems to enhance system security and patch management.
+7.2 Course Outcome
+Apply vulnerability scanning techniques using automated tools to detect system weaknesses, assess potential risks, and recommend appropriate mitigations.
+7.3 Lab Objective
+To scan a target system using OpenVAS (GVM) and analyze the discovered vulnerabilities for severity, type, and remediation strategies.
+7.4 Requirements
+* OS: Kali Linux
+* Tools: openvas (GVM - Greenbone Vulnerability Management)
+* Target: 127.0.0.1 (localhost)
+7.5 Theory
+Vulnerability scanning is an automated process that detects known weaknesses in systems. It is a critical component of security, helping organizations find and fix flaws before attackers can exploit them.
+OpenVAS (now GVM) is a professional, open-source vulnerability scanner. It works by:
+1. Scanning a target to find open ports and services.
+2. Comparing the "fingerprint" of these services (e.g., "Apache 2.4.7") against a massive database of known vulnerabilities.
+3. Generating a prioritized report showing all findings, their severity, and recommendations for fixing them.
+Key Terms:
+* NVT: Network Vulnerability Test (a single check for a single vulnerability).
+* CVE: Common Vulnerabilities and Exposures (a unique ID for a specific vulnerability).
+* CVSS: Common Vulnerability Scoring System (a score from 0-10 indicating severity).
+7.6 Program Output
+(This section describes the high-level procedure for installing, configuring, and running an OpenVAS scan.)
+Step 1: Install and Update OpenVAS (GVM)
+The openvas package is now gvm. This setup downloads a large database of vulnerabilities, which can take a long time.
+(root@kali)-[~]
+$ sudo apt update
+(root@kali)-[~]
+$ sudo apt install openvas
+(root@kali)-[~]
+$ sudo gvm-setup
+... (Follow prompts, save the generated admin password) ...
+
+Step 2: Start OpenVAS Services
+(root@kali)-[~]
+$ sudo gvm-start
+
+Step 3: Access the Web UI and Configure a Scan
+1. Open a browser and navigate to https://127.0.0.1:9392.
+2. Log in with the username admin and the password saved from the gvm-setup step.
+3. Go to Scans > Tasks.
+4. Click the "New Task" icon.
+5. In the Scan Targets field, enter 127.0.0.1 (to scan the local machine).
+6. In the Scan Config dropdown, select "Full and fast".
+7. Click Create to save the task.
+Step 4: Run the Scan and Analyze the Report
+1. From the "Tasks" page, click the green "play" button to start the scan.
+2. Wait for the scan to complete (Status changes to "Done").
+3. Click on the scan name to open the report.
+4. Observation: The report shows a list of vulnerabilities, sorted by Severity (High, Medium, Low).
+5. Clicking on a "High" severity vulnerability reveals:
+   * Vulnerability Name: e.g., "Outdated Kernel" or "SSH Weak Ciphers".
+   * CVE ID: The official tracking number.
+   * Affected Service: The port/service where the flaw was found (e.g., ssh/22).
+   * Remediation: The suggested solution (e.g., "Upgrade to the latest kernel" or "Update sshd_config").
+7.7 Conclusion
+In this experiment, we successfully installed, configured, and ran the OpenVAS (GVM) vulnerability scanner. By scanning the local machine, we demonstrated the full lifecycle of a vulnerability scan: defining a target, running the scan, and analyzing the resulting report.
+The report provided a prioritized list of vulnerabilities, their severity, and actionable remediation steps. This exercise shows how automated scanners are essential for maintaining system security and managing patches effectively.

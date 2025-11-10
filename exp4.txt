@@ -1,0 +1,50 @@
+﻿Experiment-4: Packet Capture and Analysis with Wireshark
+Name: Krrish Limbachia
+Date: 10/11/2025
+Subject: Cybersecurity Principles and Practices (CSPP)
+4.1 Aim
+Packet Capture and Analysis with Wireshark: Understand how to capture network traffic and analyze packets to identify protocols, communication patterns, and potentially sensitive information.
+4.2 Course Outcome
+Apply network monitoring techniques and packet analysis skills to interpret communication protocols, detect anomalies, and secure network systems.
+4.3 Lab Objective
+To capture live network traffic using Wireshark and analyze packets to identify protocols, endpoints, and extract potentially sensitive information.
+4.4 Requirements
+* OS: Any with Wireshark installed.
+* Tool: Wireshark
+* Network Access: Internet connection.
+4.5 Theory
+Wireshark is a free and open-source packet analyzer used for network troubleshooting and analysis. It captures live network traffic ("packets") and decodes them into a human-readable format. This allows a security analyst to see exactly what data is being sent over the network, which can reveal communication patterns, errors, and, in the case of unencrypted protocols, sensitive data.
+Key Concepts:
+* Packet: A small unit of data sent over a network.
+* Protocols: The "rules" of communication (e.g., DNS for name lookups, HTTP for websites, TCP for reliable connections).
+* Display Filters: The main feature of Wireshark, allowing you to filter through thousands of packets to find the exact ones you're looking for (e.g., http, dns, ip.addr == 1.1.1.1).
+4.6 Program Output
+(This section describes the procedure for capturing and analyzing different types of traffic.)
+Task 1: Capture DNS and ICMP Traffic
+1. Start a new capture in Wireshark.
+2. Open a terminal and run ping google.com.
+3. Stop the capture in Wireshark.
+4. Apply the display filter dns. You will see the "Standard query" for google.com and the "Standard query response" containing its IP address.
+5. Clear the filter and apply icmp. You will see the "Echo (ping) request" and "Echo (ping) reply" packets.
+Task 2: Analyze the TCP 3-Way Handshake
+1. Start a new capture.
+2. Visit http://example.com in a browser.
+3. Stop the capture.
+4. Apply the filter tcp.port == 80.
+5. Observe the first three packets:
+   1. [SYN] (Client to Server)
+   2. [SYN, ACK] (Server to Client)
+   3. [ACK] (Client to Server)
+This is the "handshake" that establishes a reliable TCP connection.
+Task 3: Capture Sensitive Information (HTTP POST)
+   1. Start a new capture.
+   2. Go to a test HTTP login page, http://testphp.vulnweb.com/login.php.
+   3. Log in with the credentials test and test.
+   4. Stop the capture.
+   5. Apply the display filter http.request.method == "POST".
+   6. Select the single packet that appears.
+   7. In the "Packet Details" (middle) pane, expand the "Hypertext Transfer Protocol" and "HTML Form URL Encoded" sections.
+   8. Observation: The credentials uname: test and pass: test are visible in plain text.
+4.7 Conclusion
+In this experiment, we explored Wireshark to capture and analyze real-time network traffic. We successfully identified and filtered protocols such as DNS, ICMP, and TCP, observing the 3-way handshake.
+Most critically, the exercise demonstrated how unencrypted protocols like HTTP expose sensitive data. By capturing a login from an HTTP POST request, the username and password were found in plain text. This reinforces the critical importance of using encryption (HTTPS) to protect all data in transit.

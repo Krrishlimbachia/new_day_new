@@ -1,0 +1,60 @@
+﻿Experiment-1: File Hashing for Integrity Verification
+Name: Krrish Limbachia
+Date: 10/11/2025
+Subject: Cybersecurity Principles and Practices (CSPP)
+1.1 Aim
+File Hashing for Integrity Verification: Understand the concept of hashing and its use in verifying file integrity.
+1.2 Course Outcome
+Apply foundational security principles and cryptographic solutions to protect systems and data.
+1.3 Lab Objective
+To understand and demonstrate the concept of cryptographic hashing and how it is used to verify the integrity of files by comparing their hash values.
+1.4 Requirements
+* OS: Windows/Linux/macOS
+* Tools: md5sum, sha256sum (Linux) or CertUtil (Windows)
+* Files: A sample .txt file.
+1.5 Theory
+Hashing is a process of converting data into a fixed-size string of characters, which is typically a sequence of numbers generated from a mathematical algorithm. This string is known as the hash value or digest.
+Cryptographic hash functions (such as MD5, SHA-1, SHA-256) are widely used in information security for ensuring data integrity. When a file is processed through a hash function, it produces a hash value. If the file is altered in any way (even by a single bit), the resulting hash value changes significantly. This property, known as the Avalanche Effect, makes hash functions ideal for verifying data integrity.
+Key Properties of Cryptographic Hash Functions:
+1. Deterministic: Same input always yields the same output.
+2. Fast computation: Can compute the hash value quickly.
+3. Pre-image resistance: Hard to reverse-engineer the input from the hash.
+4. Collision resistance: Hard to find two different inputs that produce the same hash.
+5. Avalanche effect: Small changes in input produce significantly different hashes.
+1.6 Program Output
+(This section demonstrates the procedure of creating a file, hashing it, modifying it, and hashing it again to observe the change.)
+Step 1: Create a file and its original hashes.
+(root@kali)-[~]
+$ echo "Original text for hashing" > hash.txt
+
+(root@kali)-[~]
+$ sha256sum hash.txt
+e52c49559c311d502c04fd5ae041095e848f1655918a3b69e991b5ce8e4e5c39  hash.txt
+
+(root@kali)-[~]
+$ md5sum hash.txt
+9a5c060fa69a1f677a72ac2c94e4b4b1  hash.txt
+
+Step 2: Modify the file.
+(root@kali)-[~]
+$ echo "Adding a small change" >> hash.txt
+
+(root@kali)-[~]
+$ cat hash.txt
+Original text for hashing
+Adding a small change
+
+Step 3: Calculate the new hashes and compare.
+(root@kali)-[~]
+$ sha256sum hash.txt
+9c33777c5996c11fd323ea6c7d44383d981d863b79e6551d5fad384089aa0114  hash.txt
+
+(root@kali)-[~]
+$ md5sum hash.txt
+a8a9cc7cd1a8279da5840dab7fe11f07  hash.txt
+
+Observation:
+By comparing the hashes from Step 1 and Step 3, it is clear that both the MD5 and SHA-256 hashes are completely different, even though only a small amount of text was added to the file.
+1.7 Conclusion
+The experiment successfully demonstrated that both MD5 and SHA-256 hashing algorithms produce unique hash values that change significantly when even a small alteration is made to the original text. This confirms the sensitivity and reliability of these hashing algorithms in detecting any modifications.
+Therefore, hashing serves as an effective method for verifying data integrity and ensuring that files remain unaltered. SHA-256, being more secure, provides stronger resistance against collisions compared to MD5.

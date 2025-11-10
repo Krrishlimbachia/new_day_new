@@ -1,0 +1,47 @@
+﻿Experiment-9: Analyzing Windows System Logs for Security Events
+Name: Krrish Limbachia
+Date: 10/11/2025
+Subject: Cybersecurity Principles and Practices (CSPP)
+9.1 Aim
+Analyzing Windows System Logs for Security Events: Learn to navigate and search system logs to identify potentially relevant security events.
+9.2 Course Outcome
+Analyze and interpret system and application logs to detect, investigate, and respond to potential security events on Windows.
+9.3 Lab Objective
+To understand how to access, search, and filter system logs using built-in tools (Event Viewer and PowerShell) in Windows to identify possible security-related incidents.
+9.4 Requirements
+* OS: Windows 10/11
+* Tools: Event Viewer (eventvwr), PowerShell
+9.5 Theory
+Windows Event Logs are the primary record-keeping mechanism in the Windows OS. They record significant events, which are categorized into several logs. For security analysis, the Security Log is the most important. It tracks "audit" events, such as login attempts, account changes, and privilege use.
+Every event has a unique Event ID. By filtering for specific Event IDs, an analyst can quickly find evidence of a security incident. A critical ID to monitor is 4625, which signifies "An account failed to log on."
+9.6 Program Output
+Part 1: Using Event Viewer (GUI)
+Step 1: Open Event Viewer.
+* Press Windows Key + R, type eventvwr, and press Enter.
+Step 2: Generate a "Failed Login" event.
+* Lock the screen (Windows Key + L).
+* Attempt to log in with a deliberately wrong password.
+* Log in successfully with the correct password.
+Step 3: Find the event.
+1. In the left pane, navigate to Windows Logs > Security.
+2. In the right "Actions" pane, click "Filter Current Log...".
+3. In the <All Event IDs> text box, type 4625.
+4. Click OK.
+5. Observation: The center pane now shows a list of all failed login attempts. Clicking the event shows details, including the "Account Name" that failed to log in and the reason for the failure.
+Part 2: Using PowerShell (Command Line)
+Goal: Find the same event using a command.
+Step 1: Open PowerShell.
+* Open the Start Menu, type "PowerShell", and press Enter.
+Step 2: Find the event using Get-WinEvent.
+* This command searches the 'Security' log for Event ID 4625 and shows the top 5 most recent ones.
+PS C:\> Get-WinEvent -FilterHashtable @{LogName='Security'; Id='4625'} -MaxEvents 5
+
+Observation:
+The command will output the details of the failed login event(s) you just created. This output includes the time, the username attempted, and the reason for the failure, just like in the Event Viewer.
+TimeCreated          Id   LevelDisplayName     Message
+-----------          --   ----------------     -------
+11/10/2025 12:00:00 PM 4625  Audit Failure        An account failed to log on. ...
+
+9.7 Conclusion
+This experiment successfully demonstrated how to navigate and search Windows logs for specific security events. We used both the graphical Event Viewer and the PowerShell Get-WinEvent command to find Event ID 4625 (Failed Logon).
+This exercise shows how log analysis is a fundamental skill for incident response, allowing an analyst to find evidence of security events like unauthorized access attempts.

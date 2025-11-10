@@ -1,0 +1,68 @@
+﻿Experiment-2: Symmetric and Asymmetric Encryption
+Name: Krrish Limbachia
+Date: 10/11/2025
+Subject: Cybersecurity Principles and Practices (CSPP)
+2.1 Aim
+Basic Symmetric and Asymmetric Encryption: Demonstrate the basic principles of symmetric and asymmetric encryption using common tools.
+2.2 Course Outcome
+Apply foundational security principles and cryptographic solutions to protect systems and data.
+2.3 Lab Objective
+To understand and demonstrate the process of encrypting and decrypting data using symmetric (e.g., AES) and asymmetric (e.g., RSA) cryptographic algorithms.
+2.4 Requirements
+* OS: Linux (Kali)
+* Tools: openssl
+* Files: Sample .txt file.
+2.5 Theory
+Encryption is the process of converting plaintext into ciphertext to prevent unauthorized access.
+* Symmetric Encryption (e.g., AES): Uses a single shared key (like a password) for both encryption and decryption. It is very fast and ideal for encrypting large amounts of data. Its main challenge is securely sharing the key.
+* Asymmetric Encryption (e.g., RSA): Uses a key pair: a public key to encrypt and a private key to decrypt. It is slower than symmetric encryption but is essential for securely exchanging keys and verifying identities, as only the holder of the private key can decrypt the data.
+2.6 Program Output
+(This section demonstrates both symmetric and asymmetric encryption using openssl.)
+Part 1: Symmetric Encryption (AES)
+Step 1: Create a file and encrypt it using a shared password.
+(root@kali)-[~]
+$ echo "This is my secret message for AES." > secret.txt
+
+(root@kali)-[~]
+$ openssl enc -aes-256-cbc -pbkdf2 -salt -in secret.txt -out secret.enc
+enter AES-256-CBC encryption password:
+Verifying - enter AES-256-CBC encryption password:
+
+Step 2: Decrypt the file using the same shared password.
+(root@kali)-[~]
+$ openssl enc -aes-256-cbc -pbkdf2 -d -in secret.enc -out decrypted.txt
+enter AES-256-CBC decryption password:
+
+(root@kali)-[~]
+$ cat decrypted.txt
+This is my secret message for AES.
+
+Part 2: Asymmetric Encryption (RSA)
+Step 1: Generate a private key (the "master" key).
+(root@kali)-[~]
+$ openssl genrsa -out private_key.pem 2048
+
+Step 2: Extract the public key (the "sharing" key).
+(root@kali)-[~]
+$ openssl rsa -in private_key.pem -pubout -out public_key.pem
+
+Step 3: Encrypt a message with the PUBLIC key.
+(root@kali)-[~]
+$ echo "Asymmetric encryption is cool." > rsa_message.txt
+
+(root@kali)-[~]
+$ openssl pkeyutl -encrypt -in rsa_message.txt -pubin -inkey public_key.pem -out rsa_encrypted.bin
+
+Step 4: Decrypt the message with the PRIVATE key.
+(root@kali)-[~]
+$ openssl pkeyutl -decrypt -in rsa_encrypted.bin -inkey private_key.pem -out rsa_decrypted.txt
+
+(root@kali)-[~]
+$ cat rsa_decrypted.txt
+Asymmetric encryption is cool.
+
+2.7 Conclusion
+This experiment successfully demonstrated the principles of both symmetric (AES) and asymmetric (RSA) encryption.
+* For Symmetric (AES): A single shared password was used to both encrypt and decrypt a file. This process was fast and straightforward.
+* For Asymmetric (RSA): A key pair (public and private) was generated. The public key was used to encrypt a message, which could only be decrypted by the corresponding private key.
+In conclusion, symmetric encryption is efficient for large-scale data encryption, while asymmetric encryption is ideal for secure key exchange, as only the intended recipient with the private key can read the message.

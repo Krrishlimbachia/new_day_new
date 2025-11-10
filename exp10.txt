@@ -1,0 +1,64 @@
+﻿Experiment-10: Analyzing Linux System Logs for Security Events
+Name: Krrish Limbachia
+Date: 10/11/2025
+Subject: Cybersecurity Principles and Practices (CSPP)
+10.1 Aim
+Analyzing Linux System Logs for Security Events: Learn to navigate and search system logs to identify potentially relevant security events.
+10.2 Course Outcome
+Analyze and interpret system and application logs to detect, investigate, and respond to potential security events on Linux systems.
+10.3 Lab Objective
+To understand how to access, search, and filter system logs using built-in command-line tools in Linux to identify possible security-related incidents.
+10.4 Requirements
+* OS: Kali Linux
+* Tools: grep, awk, tail
+* Logs: /var/log/auth.log
+10.5 Theory
+Unlike Windows, Linux logs are typically stored as plain text files, located in the /var/log/ directory. This makes them easy to search and parse using standard command-line tools.
+For security analysis, the most important log is /var/log/auth.log (or /var/log/secure on some systems). This file records all authentication-related events, including logins, sudo command usage, and SSH attempts.
+Key Tools:
+* grep: Used to search for specific keywords (e.g., "failure").
+* tail: Used to view the end of a file. The tail -f (follow) flag allows for real-time monitoring.
+* awk: A powerful parsing tool used to extract specific fields of data from a line (e.g., just the username).
+10.6 Program Output
+Task 1: Search for Failed Logins (grep)
+Goal: Find all lines in the authentication log that indicate a failed login.
+(root@kali)-[~]
+$ grep "authentication failure" /var/log/auth.log
+...
+Nov 10 12:01:00 kali sshd[1234]: pam_unix(sshd:auth): authentication failure; ... user=root
+Nov 10 12:01:05 kali sshd[1234]: Failed password for root from 10.0.2.2 port 1234 ssh2
+...
+
+Observation: This command quickly finds all historical failed login attempts.
+Task 2: Monitor Logs in Real-Time (tail -f)
+Goal: Watch the log file for new events as they happen.
+This command is run in Terminal 1.
+(root@kali)-[~]
+$ tail -f /var/log/auth.log
+...
+(Terminal is now waiting for new lines)
+
+In Terminal 2, an "attack" is simulated by trying to log in with a wrong password.
+(user@kali)-[~]
+$ sudo -s
+[sudo] password for user:
+Sorry, try again.
+
+In Terminal 1, the new event appears instantly.
+...
+Nov 10 12:05:00 kali sudo:    user : 1 incorrect password attempt ; TTY=pts/0 ; ...
+
+Observation: tail -f is essential for live monitoring and incident response.
+Task 3: Parse Logs for Specific Data (awk)
+Goal: Find all invalid usernames that attackers have tried to use to log in via SSH.
+(root@kali)-[~]
+$ awk '/sshd.*invalid user/ { print $9 }' /var/log/auth.log
+admin
+test
+oracle
+ubnt
+
+Observation: Instead of showing the full, messy log line, awk extracts only the 9th field (the username), providing a clean, actionable list of attempted usernames.
+10.7 Conclusion
+This experiment successfully demonstrated how to analyze Linux security logs. We used grep to search for historical "authentication failure" events. We used tail -f to monitor the /var/log/auth.log file in real-time, allowing us to see a failed sudo attempt instantly. Finally, we used awk to parse the log file and extract a clean list of invalid usernames from SSH login attempts.
+This shows how command-line tools provide a fast and powerful way to investigate and monitor security events on a Linux system.

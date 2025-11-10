@@ -1,0 +1,55 @@
+﻿Experiment-5: Phishing Email Analysis
+Name: Krrish Limbachia
+Date: 10/11/2025
+Subject: Cybersecurity Principles and Practices (CSPP)
+5.1 Aim
+Phishing Email Analysis: Develop skills in identifying common indicators of phishing attempts in emails to enhance email security awareness.
+5.2 Course Outcome
+Apply email analysis techniques to detect phishing characteristics, understand social engineering tactics, and improve defenses against phishing attacks.
+5.3 Lab Objective
+To analyze sample emails for phishing indicators by examining headers, content, URLs, and attachments to differentiate legitimate emails from phishing attempts.
+5.4 Requirements
+* Tools: Email client, Google's Email Header Analyzer, URL scanner (like VirusTotal).
+* Samples: One legitimate email and one phishing email.
+5.5 Theory
+Phishing is a social engineering attack where attackers masquerade as trustworthy entities to trick users into revealing sensitive information. Identifying these emails relies on spotting key indicators.
+Common Phishing Indicators:
+1. Sense of Urgency: Language that threatens or pressures the user to act immediately ("Your account is suspended," "Urgent action required").
+2. Generic Greetings: Using "Dear User" instead of the person's actual name.
+3. Sender Mismatch: The "From" address looks suspicious, is misspelled, or uses a different domain (e.g., support@visme-co.com instead of support@visme.com).
+4. Suspicious Links/Attachments: Links that go to a different domain than they claim, or unexpected file attachments.
+5. Failed Header Checks: The email fails technical authentication checks like DKIM and DMARC, proving it is not from the claimed sender.
+5.6 Program Output
+(This section analyzes a phishing email and a legitimate email to find key differences.)
+Analysis of "Visme" (Phishing) vs. "Atlassian" (Legitimate)
+Indicator
+	Phishing Email ("Visme")
+	Legitimate Email ("Atlassian")
+	Sender
+	support@visme-co.com (Suspicious hyphen)
+	info@e.atlassian.com (Legit subdomain)
+	Tone
+	Urgent & Threatening: "URGENT: Your Account Has Suspended"
+	Informational: "Seize the day: create your first Jira project"
+	Greeting
+	Generic: "Dear User"
+	Branded: No generic greeting, professional layout.
+	Link
+	Scanned as "MALICIOUS WEBSITE DETECTED" and "CATEGORY: PHISHING".
+	Scanned as clean ("0/39 detections").
+	Headers
+	DKIM: FAIL
+
+
+DMARC: FAIL
+	DKIM: PASS
+
+
+DMARC: PASS
+	Observation:
+The phishing email relies on panic to make the user act. The "Urgent" subject, generic "Dear User," and threatening language are all social engineering tactics.
+The technical evidence confirms it's a fraud: the email failed DKIM and DMARC authentication, meaning it's a forgery. The link itself leads to a site flagged as malicious.
+The legitimate email is calm, professional, and passes all technical authentication checks, proving it is genuinely from Atlassian.
+5.7 Conclusion
+This experiment successfully demonstrated how to identify a phishing email by analyzing both its content and its headers. The phishing email used a sense of urgency and a generic greeting to manipulate the user. The technical analysis confirmed the email was fraudulent by showing failed DKIM and DMARC checks and a malicious destination URL.
+This proves that analyzing email headers is a reliable way to verify an email's authenticity when social engineering tactics make it hard to tell.
